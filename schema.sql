@@ -5,6 +5,16 @@ CREATE TABLE IF NOT EXISTS rate_limit (
   window_start INTEGER NOT NULL
 );
 
+-- Temporary peer-to-peer handshake only; no match data or results.
+CREATE TABLE IF NOT EXISTS football_invites (
+  id TEXT PRIMARY KEY,
+  host_digest TEXT NOT NULL,
+  offer TEXT NOT NULL,
+  answer TEXT,
+  expires_at INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS football_invites_expiry ON football_invites(expires_at);
+
 -- 소유자가 /admin 에서 바꾸는 값(src/content.ts 의 settings). value 는 JSON. 없으면 content.ts 의 기본값.
 CREATE TABLE IF NOT EXISTS settings (
   key TEXT PRIMARY KEY,
